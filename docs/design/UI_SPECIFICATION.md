@@ -419,3 +419,24 @@ Chromium, production build, isolated database `nirwaste_redesign_demo_20261226_a
 | Missing day differs from zero; sources are not summed; empty and unavailable states | PASS |
 
 **NOT RUN:** backend tests and `scripts/verify.sh`. **NOT VERIFIED:** screen-reader output, browsers other than Chromium, physical devices. Captures are in `docs/design/evidence/2026-12-29-charts/`; files starting with `state-` contain replaced values.
+
+## Centered green login card (2026-12-31)
+
+Supersedes "Login photograph (2026-12-28)" and earlier sign-in rows above. Per explicit owner direction, the asymmetric statement and low white bottom desk were replaced with a centered forest-green sign-in card (`apps/web/components/layout/login-screen.tsx`, `apps/web/app/styles/login.css`) styled after focused sign-in screens such as Discord and GitHub:
+
+- **Backdrop:** `apps/web/public/photography/login-harvest.jpg` (`1344 × 756`, 16:9, AI-generated overhead flat-lay of vegetables framing the left and right edges of a matte deep forest green cloth with an unobstructed center). The earlier `login-produce.webp` (`5184 × 3456`, right-aligned) remains untouched on disk as an inactive asset.
+- **Card surface:** `min(100%, 440px)` centered card in `#143d30` (`--forest`) with white text (`#fff`), muted white secondary copy (`rgb(255 255 255 / 78%)`), subtle light border (`rgb(255 255 255 / 16%)`), `16px` (`--radius-panel`) corners, and a soft elevation shadow.
+- **Controls and states:** White NIRWASTE lockup (`160 × 24`), centered heading ("Masuk ke ruang kerja") and subtitle, stacked email and password inputs in `#0d2b21` (with matching `-webkit-autofill` styling and password visibility toggle), full-width green submit button (`#246c4f`, hover `#2b7d5c`, active `#1d5a41`) with white text, `--lime` (`#a7cf55`) focus outline inside the card, and translucent dark-crimson error notice. The local demo-account disclosure dropdown (`demoPasswords` / `NIRWASTE_LOCAL_DEMO`) was removed from the login screen on 2027-01-01.
+- **Mobile (`<= 520px`):** `20px 14px` outer padding, `28px 22px 24px` card padding, `48px` controls, `1.375rem` heading, and a subtle dark backdrop scrim (`rgb(10 28 20 / 32%)`).
+- **Unchanged:** Authentication endpoint, session handling, CSRF/Origin checks, validation, loading/error states, password visibility behavior, and Indonesian copy.
+
+Calculated contrast values are recorded in `DESIGN_SYSTEM.md`; asset provenance is recorded in `DESIGN.md` section 9.
+
+### Verification record
+
+- `bun run lint` (`eslint`) — **PASS**
+- `bun run typecheck` (`next typegen && tsc --noEmit`) — **PASS**
+- `bun x prettier --check --end-of-line auto app/styles/login.css components/layout/login-screen.tsx` — **PASS**
+- `bun run format:check` (full repo) — **FAIL (pre-existing CRLF)** on 117 checked files; untouched files were left unchanged.
+- `bun run build` (`next build`) — **PASS** (compiled in 3.6s, TypeScript finished in 8.1s, 9/9 static routes generated).
+- **NOT RUN:** browser visual inspection, `bun run test:smoke`, backend tests, live authentication flow, and `scripts/verify.sh`. **NOT VERIFIED:** rendered contrast on mobile scrim, screen-reader output, browsers other than Chromium, physical devices, and updated screenshots.

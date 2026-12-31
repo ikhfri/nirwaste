@@ -15,7 +15,7 @@ Source of truth: `apps/web/app/styles/tokens.css`. Stylesheets: tokens, base, sh
 
 Clay means a projection. Red means a recorded fact or a refusal: expired, blocked, rejected, failed. Status always pairs an icon with words. Dark mode is deferred.
 
-Calculated contrast: ink on paper 16.52; ink-muted on paper 5.57, on canvas 5.02, on a selected row 5.01; accent on paper 8.10; control border on paper 3.48; projected text on a selected row 5.82; ink on the usable span 12.12 and on the clay span 12.29; white on the second-darkest calendar cell 4.87; clay bar on paper 3.83. The login statement was measured against the brightest photograph pixel beneath it: 12.72 at 1440px, 14.78 at 390px.
+Calculated contrast: ink on paper 16.52; ink-muted on paper 5.57, on canvas 5.02, on a selected row 5.01; accent on paper 8.10; control border on paper 3.48; projected text on a selected row 5.82; ink on the usable span 12.12 and on the clay span 12.29; white on the second-darkest calendar cell 4.87; clay bar on paper 3.83. On the centered forest-green login card (`#143D30`): white text 12.07, 78% white secondary text 7.98, white on input `#0D2B21` 15.17, white on primary button `#246C4F` 6.30 (hover `#2B7D5C` 5.01), lime focus ring `#A7CF55` 6.72.
 
 ## Typography
 Switzer Variable only, at the scale in `DESIGN.md`. Figures align because every digit has the same width.
@@ -71,3 +71,6 @@ See "Kontur redesign" in `UI_SPECIFICATION.md`.
 
 ### Operational redesign verification record (2026-12-28)
 See "Operational redesign" in `UI_SPECIFICATION.md`. The tokens and components above date from this redesign.
+
+### Centered green login card update (2026-12-31)
+See "Centered green login card" in `UI_SPECIFICATION.md` and section 10 of `DESIGN.md`.

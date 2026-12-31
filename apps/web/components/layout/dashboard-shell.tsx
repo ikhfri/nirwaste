@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { ListIcon, XIcon } from "@phosphor-icons/react";
 import { useWorkspace } from "@/features/workspace/provider";
-import { LoginScreen, type DemoPasswords } from "./login-screen";
+import { LoginScreen } from "./login-screen";
 import { ContextBar } from "@/components/layout/context-bar";
 import { PageHeader } from "@/components/layout/page-header";
 import { PrimaryNavigation } from "@/components/layout/primary-navigation";
@@ -20,13 +20,7 @@ const pageTitle: Record<string, string> = {
   "/agent": "Asisten AI",
 };
 
-export function DashboardShell({
-  children,
-  demoPasswords,
-}: {
-  children: ReactNode;
-  demoPasswords?: DemoPasswords;
-}) {
+export function DashboardShell({ children }: { children: ReactNode }) {
   const {
     pathname,
     session,
@@ -78,7 +72,7 @@ export function DashboardShell({
       </main>
     );
 
-  if (!session) return <LoginScreen demoPasswords={demoPasswords} />;
+  if (!session) return <LoginScreen />;
 
   return (
     <>

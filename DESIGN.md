@@ -237,7 +237,7 @@ Confirm this before the repository is made public.
 
 | Usage | Size | Weight |
 |-------|------|--------|
-| Login statement | Three lines at 10.4% of the width, at most 17% of the height; 11.8% and 8% on phones | 600 |
+| Login heading | 24px (22px on phones) | 600 |
 | Page title | 26px | 600 |
 | Leading figure (inventory condition, forecast risk) | 36px | 600 |
 | Location share (overview) | 72px | 600 |
@@ -331,8 +331,9 @@ All four corners are equal. No pills.
 ### Shadows
 
 One shadow exists, for dialogs, side panels and the drawer. Panels do
-not overlap or float. The login desk is the exception: it lies on the
-photograph, without a shadow.
+not overlap or float. The centered login card is the exception: it sits
+over the full-viewport vegetable backdrop with a soft shadow
+(`0 24px 64px -16px rgb(6 18 13 / 58%)`).
 
 ---
 
@@ -404,7 +405,8 @@ All files are local, under `apps/web/public`.
 
 | Asset | Use | Source and licence |
 |-------|-----|--------------------|
-| `photography/login-produce.webp` | Login only | Photograph "Preparing food" by [NordWood Themes](https://unsplash.com/@nordwood), published 14 January 2017. [Original on Unsplash](https://unsplash.com/photos/pYWrdKO5ksI), downloaded from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Preparing_food_(Unsplash).jpg). [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): no credit required. Native 5184 × 3456, kept. Modified: mirrored, the navy cloth tinted forest green, a knife retouched out, saved as WebP quality 92. The food itself is not retouched. A real photograph, not AI-generated. |
+| `photography/login-harvest.jpg` | Login (active) | AI-generated for NIRWASTE on 2026-12-31 (`image-generator`). 1344 × 756 (16:9), JPEG. Overhead flat-lay of corn, cherry tomatoes, herbs, green beans, carrots, red bell pepper, and halved squash arranged along the left and right edges of a matte deep forest green cloth, leaving the center clear for the centered sign-in card. |
+| `photography/login-produce.webp` | Retained inactive (previous login) | Photograph "Preparing food" by [NordWood Themes](https://unsplash.com/@nordwood), published 14 January 2017. [Original on Unsplash](https://unsplash.com/photos/pYWrdKO5ksI), downloaded from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Preparing_food_(Unsplash).jpg). [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): no credit required. Native 5184 × 3456, kept. Modified: mirrored, the navy cloth tinted forest green, a knife retouched out, saved as WebP quality 92. The food itself is not retouched. A real photograph, not AI-generated. |
 | `ingredients/*.webp` | Ingredient thumbnails, 20–28px | AI-generated for NIRWASTE on 2026-12-28 with gpt-image-2.5 through Figma. Twelve foods, 160px. |
 
 Thumbnails are allowed because they speed up recognition in pickers
@@ -424,28 +426,37 @@ It is the strongest opportunity to establish the NIRWASTE identity.
 
 ### Creative direction
 
-Explore an asymmetric editorial composition that combines
-agricultural imagery, strong typography, and a refined functional
-authentication form.
-
-Do not default to a small card centered on a blank background.
+Owner-directed update (2026-12-31), superseding the earlier asymmetric
+bottom-desk composition: a focused, centered forest-green sign-in card
+(similar in structure to Discord or GitHub sign-in) framed by fresh
+vegetables on a matching dark green cloth.
 
 Implemented composition:
 
-- One photograph of corn, carrots, chilli and pumpkin on a dark green
-  cloth fills the whole screen. There is no form column and no split.
-- The food lies on the right and runs behind the form. The empty cloth on
-  the left holds one statement, "Buat setiap Komoditas berarti.", in
-  white, on three lines. It never touches the food: narrow screens crop
-  the food on the right.
-- The logo is the white lockup.
-- The form is a low white desk across the foreground: heading, email,
-  password and button in one row, 20px corners, no shadow or blur. On
-  phones it is a sheet on the bottom edge.
-- The statement rises into place once, unless reduced motion is set.
-- No gradient, scrim, pattern or second image.
-- Demo access appears as a quiet disclosure, only where the guarded
-  configuration enables it.
+- One overhead flat-lay image (`photography/login-harvest.jpg`) fills the
+  entire viewport (`object-fit: cover; object-position: center;`) on a
+  fixed `#142f23` backdrop. Produce frames the left and right edges while
+  the center cloth stays clear. The earlier `photography/login-produce.webp`
+  is retained untouched on disk as an inactive asset.
+- The sign-in card (`.login-card`, `min(100%, 440px)`) sits centered on
+  the viewport with a `#143d30` (`--forest`) surface, crisp white text,
+  muted white secondary copy (`rgb(255 255 255 / 78%)`), subtle light
+  border (`rgb(255 255 255 / 16%)`), `16px` (`--radius-panel`) corners,
+  and a soft elevation shadow (`0 24px 64px -16px rgb(6 18 13 / 58%)`).
+- Inside the card: centered white NIRWASTE lockup (`160 × 24`), centered
+  heading ("Masuk ke ruang kerja") and subtitle ("Akun dibuat oleh
+  administrator lokasi Anda."), stacked email and password inputs on dark
+  green `#0d2b21` (with matching `-webkit-autofill` styling and password
+  visibility toggle), full-width green primary button (`#246c4f`, hover
+  `#2b7d5c`, active `#1d5a41`) with white text, and error notice area.
+- Keyboard focus rings inside the card switch to `--lime` (`#a7cf55`) for
+  clear visibility on dark green. Text selection uses translucent lime with
+  white text.
+- The card rises into place once (`0.36s`), unless `prefers-reduced-motion`
+  is set.
+- The previous billboard statement ("Buat setiap Komoditas berarti."),
+  bottom desk layout, and local demo-account disclosure dropdown were
+  removed.
 
 Do not add further marketing copy.
 
@@ -460,29 +471,20 @@ Preserve:
 - Loading feedback
 - Error messages
 - Authentication security
-- Existing demo access behavior
 - Operator and viewer access
 
-Demo credentials may only be displayed when existing guarded
-demo configuration explicitly permits them.
-
-Never expose production credentials.
+Never expose demo or production credentials in the login UI.
 
 Do not implement public registration or unsupported
 password-recovery flows.
 
 ### Mobile experience
 
-Design the mobile login independently.
-
-Photography, brand expression, and the authentication form must
-remain intentional at narrow widths.
-
-Do not simply shrink the desktop composition.
-
-Below 1100px the heading moves above the fields. Below 640px the
-statement takes three lines, the last one rising from behind the summit,
-and the desk becomes a sheet on the bottom edge with the credit under it.
+At `520px` and below, the centered card stays inset with `20px 14px`
+viewport padding and `28px 22px 24px` internal padding, control height
+expands to `48px` for comfortable touch targets, the heading scales to
+`1.375rem` (`22px`), and a subtle dark scrim (`rgb(10 28 20 / 32%)`)
+covers the backdrop so edge produce never competes with the card.
 
 ---
 
@@ -1105,7 +1107,8 @@ Reject:
 - Unnecessary explanatory text
 - Fake metrics
 - Decorative charts without meaning
-- Generic centered login cards
+- Generic centered login cards on blank backgrounds (the owner-approved
+  forest-green sign-in card in section 10 is the intentional exception)
 - Letter-based navigation icons
 - Unnecessary shadows
 - Placeholder illustrations

@@ -1,222 +1,215 @@
-/* Produce on a dark cloth fills the screen. The statement stands on the empty
-   cloth, the food lies to its right, and the form is a desk in front. */
+/* Centered forest-green sign-in card framed by fresh produce on a dark cloth. */
 .login {
-  --control: 54px;
-  --login-edge: 24px;
-  /* The cloth's own colour, so the page reads before the photo arrives. */
-  --login-cloth: #0d2319;
-
-  /* The 3:2 photograph always covers the scene. Its food starts at 65% of its
-     width: that line is held at --food of the screen, and narrow screens crop
-     the food on the right instead of pushing it under the statement. */
-  --food: 62cqw;
-  --frame-width: max(100cqw, 150svh);
-  --frame-height: calc(var(--frame-width) / 1.5);
-  --frame-left: max(
-    100cqw - var(--frame-width),
-    var(--food) - 0.65 * var(--frame-width)
-  );
-  --frame-top: max(100svh - var(--frame-height), -0.06 * var(--frame-height));
+  --control: 46px;
+  --login-cloth: #142f23;
+  --login-card-bg: #143d30;
+  --login-input-bg: #0d2b21;
+  --login-border: rgb(255 255 255 / 16%);
+  --login-border-strong: rgb(255 255 255 / 24%);
+  --login-border-hover: rgb(255 255 255 / 44%);
+  --login-text-muted: rgb(255 255 255 / 78%);
+  --login-button: #246c4f;
+  --login-button-hover: #2b7d5c;
+  --login-button-active: #1d5a41;
 
   position: relative;
   display: grid;
-  grid-template-rows: minmax(60svh, 1fr) auto;
+  place-items: center;
   min-height: 100svh;
-  padding: 0 var(--login-edge) var(--login-edge);
+  padding: 28px 16px;
+  overflow: hidden;
   background: var(--login-cloth);
 }
-body:has(> .login) {
-  container-type: inline-size;
-}
+
 .login-scene {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 100svh;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
   overflow: hidden;
+  pointer-events: none;
 }
-.login-frame {
-  position: absolute;
-  top: var(--frame-top);
-  left: var(--frame-left);
-  width: var(--frame-width);
-  height: var(--frame-height);
+
+.login-backdrop {
+  object-fit: cover;
+  object-position: center;
 }
-.login-statement {
+
+.login-card {
+  --focus: var(--lime);
+
   position: relative;
-  align-self: end;
-  margin: 84px 0 clamp(24px, 5svh, 56px) 10px;
+  z-index: 1;
+  width: min(100%, 440px);
+  padding: 36px 32px 32px;
+  border: 1px solid var(--login-border);
+  border-radius: var(--radius-panel);
+  background: var(--login-card-bg);
   color: #fff;
-  font-size: min(10.4cqw, 17svh);
-  font-weight: 600;
-  line-height: 0.92;
-  letter-spacing: -0.05em;
-  white-space: nowrap;
-  animation: login-rise 0.9s var(--ease) both;
+  box-shadow: 0 24px 64px -16px rgb(6 18 13 / 58%);
+  animation: login-card-in 0.36s var(--ease) both;
 }
-.login-statement span {
-  display: block;
+
+.login-card ::selection {
+  background: rgb(167 207 85 / 35%);
+  color: #fff;
 }
-@keyframes login-rise {
+
+@keyframes login-card-in {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(12px);
   }
 }
+
+.login-brand {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
 .login-logo {
-  position: absolute;
-  top: 30px;
-  left: calc(var(--login-edge) + 14px);
   height: auto;
 }
 
-.login-desk {
-  position: relative;
-  padding: 26px 28px 28px;
-  border-radius: 20px;
-  background: var(--paper);
+.login-heading {
+  margin-bottom: 24px;
+  text-align: center;
 }
+
+.login-heading h1 {
+  margin-bottom: 6px;
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.login-subtitle {
+  color: var(--login-text-muted);
+  font-size: var(--text-label);
+  line-height: 1.45;
+}
+
 .login-form {
   display: grid;
-  grid-template-columns:
-    minmax(290px, 1fr) minmax(0, 1.05fr) minmax(0, 1.05fr)
-    176px;
-  align-items: end;
-  gap: 0 16px;
+  gap: 16px;
 }
-.login-heading {
-  align-self: center;
+
+.login-card .field > span,
+.login-card .field > label {
+  color: #fff;
+  font-size: var(--text-label);
+  font-weight: 600;
 }
-.login-heading h1 {
-  margin-bottom: 4px;
-  font-size: clamp(1.75rem, 2.1cqw, 2.5rem);
-  line-height: 1.12;
-  letter-spacing: -0.028em;
-}
-.login-form input {
-  padding-inline: 16px;
+
+.login-card input:not([type="checkbox"], [type="radio"]) {
+  padding-inline: 14px;
+  border: 1px solid var(--login-border-strong);
   border-radius: 10px;
-  font-size: 1rem;
+  background-color: var(--login-input-bg);
+  color: #fff;
+  font-size: 0.9375rem;
+  transition:
+    border-color 0.14s var(--ease),
+    background-color 0.14s var(--ease);
 }
-.login-form .button {
-  border-radius: 10px;
-  font-size: 1rem;
+
+.login-card input:not([type="checkbox"], [type="radio"]):hover:enabled {
+  border-color: var(--login-border-hover);
 }
-#login-error {
-  grid-column: 2 / -1;
+
+.login-card input:not([type="checkbox"], [type="radio"])::placeholder {
+  color: rgb(255 255 255 / 52%);
 }
-#login-error .notice {
-  margin-top: 14px;
+
+.login-card input:-webkit-autofill,
+.login-card input:-webkit-autofill:hover,
+.login-card input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #fff;
+  -webkit-box-shadow: 0 0 0 1000px var(--login-input-bg) inset;
+  caret-color: #fff;
 }
+
 .password-control {
   position: relative;
 }
+
 .password-control input {
-  padding-right: 60px;
+  padding-right: 52px;
 }
+
 .password-control button {
   position: absolute;
   inset: 1px 1px 1px auto;
   display: grid;
   place-items: center;
-  width: 52px;
+  width: 44px;
   border: 0;
   border-radius: 0 9px 9px 0;
   background: none;
+  color: var(--login-text-muted);
+  transition:
+    background-color 0.14s var(--ease),
+    color 0.14s var(--ease);
 }
+
 .password-control button:hover {
-  background: var(--sunken);
+  background: rgb(255 255 255 / 10%);
+  color: #fff;
 }
 
-.demo-access {
-  --control: 44px;
-  margin: 20px 0 -16px;
-  border-top: 1px solid var(--rule);
-  font-size: var(--text-label);
-}
-.demo-access dl {
-  display: grid;
-  grid-template-columns: repeat(2, auto);
-  justify-content: start;
-  gap: 14px 72px;
-  padding-bottom: 18px;
-}
-.demo-access dl > div {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 4px 28px;
-}
-.demo-access dt {
-  font-weight: 600;
-}
-.demo-access dt span {
-  display: block;
-  font-weight: 400;
-  color: var(--ink-muted);
-}
-.demo-access dd code {
-  display: block;
+.login-card .button.primary {
+  width: 100%;
+  margin-top: 6px;
+  border-radius: 10px;
+  background: var(--login-button);
+  color: #fff;
+  font-size: 0.9375rem;
 }
 
-/* Two fields abreast, heading above them. */
-@media (max-width: 1100px) {
-  .login-form {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) 160px;
-    row-gap: 18px;
-  }
-  .login-heading,
-  #login-error {
-    grid-column: 1 / -1;
-  }
-  #login-error:not(:has(.notice)) {
-    display: none;
-  }
-  #login-error .notice {
-    margin-top: 0;
-  }
+.login-card .button.primary:hover:not(:disabled) {
+  background: var(--login-button-hover);
 }
 
-/* Phones: the scene ends behind the desk, a sheet on the bottom edge. */
-@media (max-width: 640px) {
+.login-card .button.primary:active:enabled {
+  background: var(--login-button-active);
+}
+
+.login-card .button.primary:disabled {
+  background: rgb(255 255 255 / 14%);
+  color: rgb(255 255 255 / 64%);
+}
+
+#login-error:not(:has(.notice)) {
+  display: none;
+}
+
+.login-card #login-error .notice.danger {
+  border: 1px solid rgb(245 168 162 / 42%);
+  background: rgb(179 38 30 / 28%);
+  color: #ffe8e6;
+}
+
+/* Phones: comfortable spacing and soft scrim where produce sits closer to the card. */
+@media (max-width: 520px) {
   .login {
-    --control: 50px;
-    --login-edge: 0px;
-    --food: 64cqw;
-    --frame-width: max(100cqw, 99svh);
-    --frame-top: 0px;
-    grid-template-rows: minmax(43svh, 1fr) auto;
+    --control: 48px;
+    padding: 20px 14px;
   }
-  .login-scene {
-    height: var(--frame-height);
+
+  .login-scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(10 28 20 / 32%);
   }
-  .login-logo {
-    top: 22px;
-    left: 20px;
-    width: 140px;
+
+  .login-card {
+    padding: 28px 22px 24px;
   }
-  .login-statement {
-    align-self: center;
-    margin: 64px 0 28px 18px;
-    font-size: min(11.8cqw, 8svh);
-  }
-  .login-desk {
-    padding: 22px 20px 14px;
-    border-radius: 20px 20px 0 0;
-  }
-  .login-form {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 12px;
-  }
+
   .login-heading h1 {
-    font-size: 1.625rem;
-  }
-  .login-form .button {
-    margin-top: 4px;
-  }
-  .demo-access {
-    margin: 14px 0 -8px;
-  }
-  .demo-access dl {
-    grid-template-columns: minmax(0, 1fr);
-    justify-content: stretch;
+    font-size: 1.375rem;
   }
 }
